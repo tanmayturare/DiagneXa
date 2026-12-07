@@ -1,0 +1,74 @@
+# Diagnexa 2.0 - Retinal Imaging Configuration (APTOS / EyePACS)
+# Inherits from base.yaml
+
+inherits: "base.yaml"
+
+dataset:
+  name: "retina"
+  source: "APTOS_2019"
+  task: "ordinal_grading"
+  image_size: [256, 256]
+  channels: 3
+  num_classes: 5
+  class_names:
+    - "No_DR"
+    - "Mild"
+    - "Moderate"
+    - "Severe"
+    - "Proliferative_DR"
+  train_csv: "data/splits/retina_train.csv"
+  val_csv: "data/splits/retina_val.csv"
+  test_csv: "data/splits/retina_test.csv"
+  image_dir: "data/raw/retina/images"
+
+model:
+  architecture: "efficientnet_b0"
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.3
+  pooling: "avg"
+
+training:
+  batch_size: 16
+  learning_rate: 0.0001
+  epochs: 50
+  loss_function: "CrossEntropyLoss"
+  optimizer: "AdamW"
+  class_balancing: "weighted_loss"
+
+preprocessing:
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  crop_black_border: true
+  crop_tolerance: 7
+  ben_graham_preprocessing: true
+  ben_graham_sigma: 30
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation: 180
+  brightness: 0.4
+  contrast: 0.4
+  saturation: 0.4
+  hue: 0.1
+  gaussian_blur: true
+  elastic_transform: true
+  grid_distortion: true
+
+evaluation:
+  metrics:
+    - "Quadratic_Kappa"
+    - "AUROC"
+    - "AUPRC"
+    - "Accuracy"
+    - "F1_Score"
+    - "Balanced_Accuracy"
+  threshold: 0.5
+  per_class: true
+
+explainability:
+  method: "GradCAM"
+  target_layer: "layer4.2.conv3"
+  num_samples: 100

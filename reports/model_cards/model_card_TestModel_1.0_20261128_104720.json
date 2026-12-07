@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "model_name": "TestModel",
+    "model_version": "1.0",
+    "modality": "chest",
+    "architecture": "DenseNet-121",
+    "framework": "PyTorch",
+    "framework_version": "2.15.0+cpu",
+    "license": "MIT",
+    "date_created": "2026-11-28T10:47:20.363361Z",
+    "author": "",
+    "organization": "",
+    "contact_email": "",
+    "doi": "",
+    "model_card_version": "1.0",
+    "language": "en"
+  },
+  "intended_use": {
+    "clinical_purpose": "",
+    "intended_users": [],
+    "target_population": "",
+    "clinical_setting": [],
+    "out_of_scope": [],
+    "warnings": []
+  },
+  "datasets": [],
+  "training": {
+    "loss_function": "CrossEntropyLoss",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 1e-05,
+    "batch_size": 32,
+    "epochs": 50,
+    "scheduler": "cosine",
+    "early_stopping": {
+      "patience": 10,
+      "mode": "max"
+    },
+    "mixed_precision": true,
+    "gradient_clip": 1.0,
+    "seed": 42,
+    "hardware": "NVIDIA GPU",
+    "training_time_hours": 0.0
+  },
+  "evaluation": {
+    "overall": {
+      "per_class": {
+        "class_0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "auroc": 1.0,
+          "support": 1
+        },
+        "class_1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "auroc": 1.0,
+          "support": 1
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "weighted_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0,
+      "matthews_corrcoef": 1.0,
+      "confusion_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "macro_auroc": null,
+      "weighted_auroc": null
+    },
+    "per_class": {},
+    "per_subgroup": {},
+    "calibration": {},
+    "uncertainty": {},
+    "explainability": {},
+    "confidence_intervals": {}
+  },
+  "fairness_audit": null,
+  "faithfulness": {},
+  "limitations": {
+    "known_limitations": [],
+    "out_of_distribution_performance": "",
+    "subgroup_disparities": [],
+    "calibration_issues": [],
+    "interpretability_limitations": [],
+    "deployment_constraints": []
+  },
+  "ethical_considerations": {
+    "bias_mitigation": [],
+    "privacy_measures": [],
+    "fairness_assessment": "",
+    "consent_process": "",
+    "data_governance": "",
+    "human_oversight": ""
+  },
+  "references": []
+}

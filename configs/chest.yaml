@@ -1,0 +1,70 @@
+# Diagnexa 2.0 - Chest X-Ray Configuration (NIH ChestX-ray14 / CheXpert)
+# Inherits from base.yaml
+
+inherits: "base.yaml"
+
+dataset:
+  name: "chest"
+  source: "NIH_ChestXray14"  # or "CheXpert"
+  image_size: [224, 224]
+  channels: 3
+  num_classes: 8
+  class_names:
+    - "Atelectasis"
+    - "Cardiomegaly"
+    - "Effusion"
+    - "Infiltration"
+    - "Mass"
+    - "Nodule"
+    - "Pneumonia"
+    - "Pneumothorax"
+  train_csv: "data/splits/chest_train.csv"
+  val_csv: "data/splits/chest_val.csv"
+  test_csv: "data/splits/chest_test.csv"
+  image_dir: "data/raw/chest/images"
+
+model:
+  architecture: "densenet121"
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.3
+  pooling: "avg"
+
+training:
+  batch_size: 16
+  learning_rate: 0.0001
+  epochs: 50
+  class_balancing: "weighted_loss"
+  loss_function: "BCEWithLogitsLoss"
+  optimizer: "AdamW"
+
+preprocessing:
+  normalize: true
+  mean: [0.485]
+  std: [0.229]
+  clahe: true
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+
+augmentation:
+  horizontal_flip: true
+  rotation: 10
+  brightness: 0.2
+  contrast: 0.2
+  gaussian_noise: 0.01
+
+evaluation:
+  metrics:
+    - "AUROC"
+    - "AUPRC"
+    - "Accuracy"
+    - "F1_Score"
+    - "Sensitivity"
+    - "Specificity"
+  threshold: 0.5
+  per_class: true
+
+explainability:
+  method: "GradCAM"
+  target_layer: "features.denseblock4.denselayer16.conv2"
+  num_samples: 100

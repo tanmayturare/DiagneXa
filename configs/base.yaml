@@ -1,0 +1,41 @@
+# Diagnexa 2.0 - Global Base Configuration
+# All domain-specific configs inherit from this
+
+global:
+  random_seed: 42
+  device: "auto"  # auto-detects cuda/cpu
+  mixed_precision: true
+  log_level: "INFO"
+  num_workers: 4
+  pin_memory: true
+
+training:
+  batch_size: 32
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  epochs: 100
+  early_stopping_patience: 10
+  scheduler: "cosine_annealing"
+  gradient_clip: 1.0
+
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  stratify: true
+  augmentation: true
+
+logging:
+  mlflow_tracking_uri: "file:./mlruns"
+  experiment_name: "diagnexa"
+  log_artifacts: true
+  log_model_checkpoints: true
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_splits: "data/splits"
+  models: "models"
+  results: "results"
+  reports: "reports"
+  experiments: "experiments"
